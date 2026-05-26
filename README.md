@@ -1,16 +1,11 @@
-# elder_guard
+Kamkor
+Kamkor — мобильное приложение на Flutter, которое защищает пожилых людей от цифрового мошенничества в реальном времени. Приложение анализирует входящие SMS, сообщения WhatsApp и Telegram, определяет признаки мошенничества с помощью ИИ и предупреждает пользователя до того, как он успеет перевести деньги.
 
-A new Flutter project.
+Как это работает
+Когда пользователь получает подозрительное сообщение, он вставляет его текст в приложение. Сначала срабатывает локальный NLP-модуль — он ищет характерные паттерны мошенничества на русском и кыргызском языках: слова «срочно», «ПИН-код», «счёт заблокирован», «переведи деньги». Одновременно номер отправителя проверяется по локальному чёрному списку. Если подозрение подтверждается, текст отправляется в Anthropic Claude API, который глубоко анализирует контекст, определяет конкретную схему обмана и генерирует простое объяснение на языке пользователя. В итоге экран показывает оценку риска от 0 до 100%, название схемы и объяснение понятными словами. При высокой опасности одна кнопка отправляет push-уведомление доверенному родственнику.
 
-## Getting Started
+Для кого сделано
+Интерфейс полностью адаптирован под пожилых людей: шрифт от 20px, высокий контраст, одна большая кнопка на экран, голосовое предупреждение вслух. Приложение поддерживает русский и кыргызский языки и заточено под реальные схемы мошенников Кыргызстана — звонки от «банка», «родственника в беде», поддельные службы поддержки.
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Стек
+Flutter, Dart, Anthropic Claude API, Firebase Cloud Messaging, flutter_tts.
